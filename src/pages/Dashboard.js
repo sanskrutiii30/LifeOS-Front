@@ -1,5 +1,6 @@
 import {useEffect,useState,useCallback} from "react"
 import api from "../api/api"
+import{useNavigate} from "react-router-dom"
 
 
 function Dashboard(){
@@ -8,6 +9,8 @@ function Dashboard(){
     const [title,setTitle] = useState([]);
     const [aiInput,setAiInput] = useState([]);
     const[priority,setPriority]= useState([]);
+
+    const navigate = useNavigate();
 
         const fetchTasks = useCallback(async () => {
             try {
@@ -56,7 +59,7 @@ function Dashboard(){
         const logOut = ()=>{
             localStorage.removeItem("token")
             alert("user logout successful");
-            window.location.href= "/";
+            navigate("/login")
         }
 
         const markDone = async (id,title) =>{

@@ -1,5 +1,6 @@
 import {useState} from "react";
 import api from "../api/api";
+import { useNavigate } from "react-router-dom";
 
 function Login(){
 
@@ -23,7 +24,7 @@ function Login(){
             console.log("TOKEN:", res.data);
 
             alert("Login Successful");
-            window.location.href = "/dashboard";
+            Navigate("/dashboard")
 
         } catch (err) {
             alert(err.response?.data?.message || "error");
@@ -42,11 +43,17 @@ function Login(){
             onChange = {(e) => setPassword(e.target.value)} />
 
             <button  onClick={handleLogin}>Login</button>
+            <p>Don't have account ? 
+                <span
+                style={{ color: "blue", cursor: "pointer" }}
+                onClick={()=> Navigate("/register")}>
+                    {""}Register
+                </span>
+              </p>
         </div>
     );
 
 }
-
 export default Login;
 
 
